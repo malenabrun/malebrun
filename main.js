@@ -323,3 +323,43 @@
   });
   apply();
 }
+
+
+/* ── Scroll motion: big type rises into place, lines draw left to right ── */
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('mo');
+
+  // 1. big type: rises from below and fades in
+  const big = document.querySelectorAll('h1, h2, .p-text.big, #idx .t, #svc .t');
+  big.forEach(el => el.classList.add('rise'));
+
+  // 2. horizontal rules: any element with a top/bottom line (and no side lines) gets a drawn line
+  const skip = el => el.closest('.top, .lb, .peek, form, button, input, textarea, select');
+  const lined = [];
+  document.querySelectorAll('main *, footer, footer *, hr').forEach(el => {
+    if (skip(el)) return;
+    const cs = getComputedStyle(el);
+    if (parseFloat(cs.borderLeftWidth) || parseFloat(cs.borderRightWidth)) return;
+    ['Top', 'Bottom'].forEach(side => {
+      const w = parseFloat(cs[`border${side}Width`]);
+      if (!w || cs[`border${side}Style`] === 'none') return;
+      const ln = document.createElement('span');
+      ln.className = 'ln';
+      ln.setAttribute('aria-hidden', 'true');
+      ln.style.cssText = `${side.toLowerCase()}:${-w}px;height:${w}px;background:${cs[`border${side}Color`]}`;
+      el.style[`border${side}Color`] = 'transparent';
+      if (cs.position === 'static') el.style.position = 'relative';
+      el.appendChild(ln);
+      lined.push(el);
+    });
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('seen');
+    io.unobserve(e.target);
+  }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  [...big, ...new Set(lined)].forEach(el => io.observe(el));
+})();
