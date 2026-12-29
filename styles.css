@@ -600,3 +600,5 @@ body:has(.ctrl:target) .top,body:has(.ctrl.open) .top{background:var(--bg)}
 .mo .rise.seen{opacity:1;translate:0 0}
 .ln{position:absolute;left:0;right:0;transform:scaleX(0);transform-origin:left center;transition:transform 1.2s cubic-bezier(.65,0,.35,1);pointer-events:none}
 .seen>.ln{transform:scaleX(1)}
+/* 29/12: BRUN in the hero in orange (her call; exception to orange only on buttons/labels) */
+.hero-name .or{color:var(--or)}
