@@ -106,7 +106,7 @@ window.I18N_EN = {
   'Aplicaciones': 'Applications',
   '[ packaging · editorial · redes ]': '[ packaging · editorial · social media ]',
   'Una marca de recuperación en casa para atletas, que vende piletas de crioterapia, saunas y otros productos directo al consumidor.': 'An at-home recovery brand for athletes, selling cold plunge tubs, saunas and other products direct to consumers.',
-  'Necesitaban packaging y manuales de uso para sus productos. Para el rebrand de redes, la idea fue mostrarse no solo como un producto sino como una comunidad.': 'They needed packaging and user manuals for their products. For the social media rebrand, the idea was to present themselves not just as a product but as a community.',
+  'Diseño de packaging y manuales de uso para su línea de productos, junto con el rediseño de sus redes sociales, pensado para presentar la marca no solo como un producto, sino como una comunidad.': 'Packaging and user manual design for its product line, along with a redesign of its social media, created to present the brand not just as a product, but as a community.',
   'Gráfica de packaging': 'Packaging graphics',
   'Manuales de uso': 'User manuals',
   'Rediseño de redes': 'Social media redesign',
