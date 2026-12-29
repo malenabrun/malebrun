@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malena Brun · Diseño de marca</title>
+<meta name="claude:search" content="Sitio editorial de una diseñadora freelance, en gris claro, gris oscuro y naranja con Inter. Inicio con el nombre en tipografía gigante, trabajos seleccionados en bandas con foto al pasar el mouse y contacto por email.">
+<meta name="description" content="Malena Brun, diseñadora de marca en Buenos Aires. Identidad visual, redes sociales, gráfica de packaging y presentaciones para emprendimientos y pymes.">
+<meta property="og:title" content="Malena Brun · Diseño de marca">
+<meta property="og:description" content="Malena Brun, diseñadora de marca en Buenos Aires. Identidad visual, redes sociales, gráfica de packaging y presentaciones para emprendimientos y pymes.">
+<meta property="og:image" content="img/still-ig02.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="index">
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top">
+  <a href="index.html" class="mark" aria-label="Inicio"><span class="dot"></span><span>MALENA <b>BRUN</b></span></a>
+  <p class="where">Diseñadora Integral<br>Buenos Aires · Remoto</p>
+  <nav aria-label="Principal">
+    <a href="servicios.html">[ servicios ]</a>
+    <a href="proyectos.html">[ proyectos ]</a>
+    <a href="sobre-mi.html">[ sobre mí ]</a>
+    <a href="index.html#contacto" class="hot">[ contacto ]</a>
+  </nav>
+  <button type="button" class="lang" id="lang" aria-pressed="false" aria-label="Switch to English">EN</button>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <p class="hero-meta"><span>[ 2026 ]</span><span>Identidad · Redes · Packaging · Presentaciones</span></p>
+  <h1 class="hero-name">
+    <span class="l1">MALENA</span>
+    <span class="l2"><span class="orb" id="orb" aria-hidden="true"></span><span class="or">BRUN</span></span>
+  </h1>
+  <div class="hero-foot">
+    <p class="hero-lead">Diseño identidades y sistemas visuales para marcas que quieren decir algo con cómo se ven.</p>
+    <p class="hero-side">Emprendimientos y pymes<br>de Argentina y del exterior.<br>En español e inglés.</p>
+    <a class="cta" href="#contacto">Contame tu proyecto <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>[ identidad de marca ]</span><span>sistemas visuales</span><span>[ redes sociales ]</span><span>gráfica de packaging</span><span>[ presentaciones ]</span><span>dirección de arte</span><span>[ motion ]</span>
+  <span>[ identidad de marca ]</span><span>sistemas visuales</span><span>[ redes sociales ]</span><span>gráfica de packaging</span><span>[ presentaciones ]</span><span>dirección de arte</span><span>[ motion ]</span>
+</div></div>
+
+<!-- SERVICES -->
+<section class="band services" id="servicios">
+  <div class="sec-head">
+    <p class="label">[ servicios ]</p>
+    <h2>Qué puedo<br>hacer por tu marca</h2>
+    <a class="sec-link" href="servicios.html">Ver servicios →</a>
+  </div>
+  <ol class="svc" id="svc"></ol>
+</section>
+
+<!-- PROJECT INDEX -->
+<section class="band index" id="proyectos">
+  <div class="sec-head">
+    <p class="label">[ proyectos ]</p>
+    <h2>Trabajos<br>seleccionados</h2>
+    <a class="sec-link" href="proyectos.html">Ver todos los proyectos →</a>
+  </div>
+  <ul class="idx" id="idx"></ul>
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="c-left">
+    <p class="label">[ contacto ]</p>
+    <h2 class="c-title">¿Hablamos de<br>tu <span class="or">marca</span>?</h2>
+    <p class="c-sub">Contame qué necesitás y te respondo con una propuesta a medida.</p>
+  <form class="brief" id="brief">
+    <fieldset>
+      <legend>Me interesa</legend>
+      <div class="chips" id="chips"></div>
+    </fieldset>
+    <label for="msg">En dos líneas, ¿qué hace tu marca?</label>
+    <textarea id="msg" rows="3" placeholder="Ej.: somos una marca de cosmética natural y queremos renovar la identidad y el packaging."></textarea>
+    <button type="submit" class="cta light">Armar mail <span aria-hidden="true">→</span></button>
+  </form>
+  </div>
+  <ul class="chan">
+    <li><span class="k">Email</span><a id="mail" href="mailto:brunmalena@gmail.com">brunmalena@gmail.com</a><button type="button" id="copy">Copiar</button></li>
+    <li><span class="k">Instagram</span><a href="https://www.instagram.com/brunmale_/">@brunmale_</a><a class="go" href="https://www.instagram.com/brunmale_/" aria-label="Abrir Instagram">↗</a></li>
+    <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/malena-brun/">malena-brun</a><a class="go" href="https://www.linkedin.com/in/malena-brun/" aria-label="Abrir LinkedIn">↗</a></li>
+  </ul>
+  <p id="copied" role="status"></p>
+
+
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Malena Brun</p>
+  <p>Buenos Aires, Argentina</p>
+  <a href="#main">Volver arriba ↑</a>
+  <div class="foot-name" aria-hidden="true">MALENA BRUN</div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
