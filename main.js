@@ -56,6 +56,24 @@
     addEventListener('scroll', () => show(under()), { passive: true });
   }
 
+  /* about page: hovering the description shows a round photo of Malena, like the project bands */
+  const aboutText = document.querySelectorAll('.about .manifesto, .about .about-cols > p');
+  if (aboutText.length && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const peek = document.createElement('div');
+    peek.className = 'peek';
+    peek.setAttribute('aria-hidden', 'true');
+    peek.innerHTML = '<img src="img/malena.jpg" alt="">';
+    document.body.appendChild(peek);
+    let x = 0, y = 0, raf = 0;
+    const move = () => { raf = 0; peek.style.transform = `translate(${x}px,${y}px)`; };
+    aboutText.forEach(el => {
+      el.addEventListener('mouseenter', e => { x = e.clientX; y = e.clientY; move(); peek.classList.add('on'); });
+      el.addEventListener('mouseleave', () => peek.classList.remove('on'));
+    });
+    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
+    addEventListener('scroll', () => { const el = document.elementFromPoint(x, y); if (!el || !el.closest('.about .manifesto, .about .about-cols > p')) peek.classList.remove('on'); }, { passive: true });
+  }
+
   /* project views open over the page on their #id */
   const ids = projects.map(p => p[0]);
   let last = null;
