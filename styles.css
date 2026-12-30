@@ -602,3 +602,9 @@ body:has(.ctrl:target) .top,body:has(.ctrl.open) .top{background:var(--bg)}
 .seen>.ln{transform:scaleX(1)}
 /* 29/12: BRUN in the hero in orange (her call; exception to orange only on buttons/labels) */
 .hero-name .or{color:var(--or)}
+/* 30/12: project pages slide up over the page (same ease as the launch video) */
+.proj.leaving{display:block;position:fixed;inset:0;padding-top:calc(var(--hh,69px) + clamp(56px,8vw,120px));z-index:39;overflow:hidden}
+.ctrl.leaving{display:grid;align-content:start}
+.proj.enter{animation:projUp .8s cubic-bezier(.65,0,.35,1) both}
+@keyframes projUp{from{transform:translateY(100%)}to{transform:none}}
+.viewing .peek{display:none}

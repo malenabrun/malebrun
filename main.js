@@ -61,10 +61,22 @@
   let last = null;
   const route = () => {
     const id = location.hash.slice(1);
-    document.querySelectorAll('.proj.open').forEach(el => el.classList.remove('open'));
     const v = ids.includes(id) ? document.getElementById(id) : null;
+    const moving = v && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.proj.open').forEach(el => {
+      el.classList.remove('open');
+      /* the project you leave stays underneath while the next one slides over it */
+      if (moving && el !== v) { el.classList.add('leaving'); setTimeout(() => el.classList.remove('leaving'), 900); }
+    });
     document.documentElement.classList.toggle('viewing', !!v);
-    if (v) { v.classList.add('open'); v.scrollTop = 0; last = id; }
+    if (v) {
+      v.classList.add('open'); v.scrollTop = 0; last = id;
+      /* the project page slides up into view, like the launch video */
+      if (moving) {
+        v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
+        v.addEventListener('animationend', () => v.classList.remove('enter'), { once: true });
+      }
+    }
     else if (last) { const t = document.getElementById(id); if (t) t.scrollIntoView(); last = null; }
   };
   addEventListener('hashchange', route);
